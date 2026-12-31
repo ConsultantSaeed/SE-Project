@@ -1,0 +1,90 @@
+
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "دانشجو" as Student
+actor "پزشک عمومی" as Doctor
+actor "منشی پذیرش" as Secretary
+actor "مدیر درمانگاه" as Manager
+actor "روان‌شناس" as Psychologist
+actor "مسئول امنیت دانشگاه" as Security
+actor "مسئول مجاز درمانگاه" as AuthorizedStaff
+
+rectangle "سامانه نوبت‌دهی درمانگاه دانشگاه" {
+
+    usecase "احراز هویت دانشگاهی" as UC01
+    usecase "مشاهده و رزرو ظرفیت آزاد" as UC02
+    usecase "مشاهده نوبت‌های شخصی" as UC03
+    usecase "لغو نوبت" as UC04
+    usecase "جابه‌جایی نوبت" as UC05
+    usecase "دریافت یادآوری نوبت" as UC06
+    usecase "دریافت اطلاع‌رسانی ظرفیت آزادشده" as UC07
+
+    usecase "مشاهده برنامه روزانه با موبایل" as UC08
+    usecase "مشاهده فهرست نوبت‌های روزانه مجاز" as UC09
+    usecase "ثبت حضور و عدم مراجعه" as UC10
+    usecase "مدیریت ظرفیت نوبت‌های فوری" as UC11
+
+    usecase "مشاهده گزارش‌های آماری" as UC12
+    usecase "ثبت سوابق دسترسی به اطلاعات بیمار" as UC13
+    usecase "پیگیری سوابق دسترسی" as UC14
+    usecase "مشاهده نوبت‌های مرتبط با روان‌شناس" as UC15
+}
+
+Student -- UC01
+Student -- UC02
+Student -- UC03
+Student -- UC04
+Student -- UC05
+Student -- UC06
+Student -- UC07
+
+Doctor -- UC01
+Doctor -- UC08
+Doctor -- UC11
+
+Secretary -- UC09
+Manager -- UC12
+Psychologist -- UC15
+Security -- UC14
+
+AuthorizedStaff -- UC10
+
+UC02 ..> UC13 : <<include>>
+UC03 ..> UC13 : <<include>>
+UC04 ..> UC13 : <<include>>
+UC05 ..> UC13 : <<include>>
+UC08 ..> UC13 : <<include>>
+UC09 ..> UC13 : <<include>>
+UC10 ..> UC13 : <<include>>
+UC15 ..> UC13 : <<include>>
+
+note right of UC10
+مسئول نهایی ثبت حضور و عدم مراجعه
+هنوز باید تعیین شود.
+«مسئول مجاز درمانگاه» عنوانی موقت
+برای نمایش این ابهام است.
+end note
+
+note right of UC11
+مسئول نهایی تخصیص ظرفیت فوری
+و سیاست آزادسازی ظرفیت استفاده‌نشده
+هنوز تعیین نشده است.
+end note
+
+note right of UC14
+مجوز مستقیم مسئول امنیت برای
+مشاهده سوابق باید تأیید شود.
+end note
+
+note bottom of UC13
+ثبت دسترسی باید برای تمام دسترسی‌های
+موفق به اطلاعات بیمار انجام شود.
+روابط include نمایش‌دهنده نمونه‌های
+مهم این رفتار هستند و محدودکننده
+دامنه ثبت دسترسی نیستند.
+end note
+
+@enduml
